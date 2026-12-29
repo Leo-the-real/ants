@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NoiseSource" format=3 uid="uid://c5hytg50abtwc"]
+
+[ext_resource type="Script" uid="uid://7v0sgnmanga2" path="res://map/generation/noise_source.gd" id="1_tbdlk"]
+
+[resource]
+script = ExtResource("1_tbdlk")
+fractal_type = 3
+frequency = 0.002
+octaves = 8
+fractal_gain = 0.7
+metadata/_custom_type_script = "uid://7v0sgnmanga2"

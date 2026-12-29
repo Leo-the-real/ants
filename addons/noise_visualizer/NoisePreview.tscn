@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dueolw1s52l6"]
+
+[ext_resource type="Script" uid="uid://dy5qcylvsw33h" path="res://addons/noise_visualizer/noise_preview_scene.gd" id="1_1ioqk"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jody3"]
+
+[node name="Control" type="VBoxContainer" unique_id=1076601442]
+custom_minimum_size = Vector2(256, 256)
+offset_right = 1.0
+offset_bottom = 1.0
+script = ExtResource("1_1ioqk")
+
+[node name="NoiseDisplay" type="TextureRect" parent="." unique_id=439688081]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_jody3")

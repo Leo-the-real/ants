@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b5s0qnltn5oyd"]
+
+[ext_resource type="Script" uid="uid://c5fs7j434lrwm" path="res://map/map.gd" id="1_7pi8u"]
+[ext_resource type="Script" uid="uid://dhsv027id6ypw" path="res://map/dynamic_mesh_test.gd" id="2_raxr4"]
+[ext_resource type="Script" uid="uid://cte4jalives85" path="res://addons/sk_fly_camera/src/fly_camera.gd" id="3_3nv2f"]
+[ext_resource type="Resource" uid="uid://c5hytg50abtwc" path="res://map/generation/test_source.tres" id="3_raxr4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qf7sd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2623n"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ikrja"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wgwpm"]
+sky_top_color = Color(0.5096, 0.85456, 0.98, 1)
+sky_horizon_color = Color(0.3424156, 0.48344737, 0.7128635, 1)
+
+[sub_resource type="Sky" id="Sky_2623n"]
+sky_material = SubResource("ProceduralSkyMaterial_wgwpm")
+
+[sub_resource type="Environment" id="Environment_7s3fs"]
+background_mode = 2
+background_color = Color(0.2728, 0.85976, 0.88, 1)
+sky = SubResource("Sky_2623n")
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.25, 0.25, 1)
+ambient_light_sky_contribution = 0.0
+
+[node name="Map" type="Node3D" unique_id=2106037354]
+script = ExtResource("1_7pi8u")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1166790141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.553814, 8.947498, 23.918182)
+mesh = SubResource("BoxMesh_qf7sd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2112246766]
+material_override = SubResource("StandardMaterial3D_2623n")
+mesh = SubResource("ArrayMesh_ikrja")
+script = ExtResource("2_raxr4")
+noise_source = ExtResource("3_raxr4")
+plane_width = 50.0
+plane_depth = 50.0
+plane_subdivide_width = 350
+plane_subdivide_depth = 350
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1308177912]
+transform = Transform3D(1, 0, 0, 0, 0.9845451, 0.17513163, 0, -0.17513159, 0.984545, 0, 9.89039, 8.870115)
+light_color = Color(0.91, 0.7013067, 0.5187, 1)
+light_energy = 2.048
+shadow_enabled = true
+
+[node name="FlyCamera" type="CharacterBody3D" parent="." unique_id=1094675841 node_paths=PackedStringArray("_camera")]
+script = ExtResource("3_3nv2f")
+_camera = NodePath("Camera3D")
+metadata/_custom_type_script = "uid://cte4jalives85"
+
+[node name="Camera3D" type="Camera3D" parent="FlyCamera" unique_id=256815508]
+transform = Transform3D(1, 0, 0, 0, 0.14325845, 0.9896853, 0, -0.9896853, 0.14325845, 2.165985, 7.964615, 2.0368137)
+environment = SubResource("Environment_7s3fs")
